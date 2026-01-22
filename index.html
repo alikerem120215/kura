@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hızlı Karar Verici</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .back-link {
+            align-self: flex-start;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 30px;
+            padding: 8px 15px;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 { color: #2c3e50; margin-bottom: 20px; }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        input:focus { border-color: #3498db; }
+
+        .btn-add {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-draw {
+            background: #3498db;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #result-area {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f9f9f9;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-text {
+            font-size: 1.8rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .option-list {
+            text-align: left;
+            margin-top: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .option-item {
+            background: #eee;
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://alikeren120215.github.io/ana-portal/" class="back-link">← Ana Sayfaya Dön</a>
+
+    <div class="container">
+        <h2>Karar Verici</h2>
+        
+        <div class="input-group">
+            <input type="text" id="optionInput" placeholder="Seçenek yazın...">
+            <button class="btn-add" onclick="addOption()">Ekle</button>
+        </div>
+
+        <div class="option-list" id="optionList">
+            </div>
+
+        <button class="btn-draw" onclick="draw()">KURA ÇEK!</button>
+
+        <div id="result-area">
+            <span style="color: #7f8c8d;">Sonuç:</span>
+            <div id="winner" class="result-text">-</div>
+        </div>
+    </div>
+
+    <script>
+        let options = [];
+
+        function addOption() {
+            const input = document.getElementById('optionInput');
+            const val = input.value.trim();
+            
+            if (val !== "") {
+                options.push(val);
+                renderList();
+                input.value = "";
+                input.focus();
+            }
+        }
+
+        function renderList() {
+            const list = document.getElementById('optionList');
+            list.innerHTML = options.map((opt, index) => `
+                <div class="option-item">
+                    ${opt}
+                    <span style="color:red; cursor:pointer;" onclick="removeOption(${index})">✕</span>
+                </div>
+            `).join('');
+        }
+
+        function removeOption(index) {
+            options.splice(index, 1);
+            renderList();
+        }
+
+        function draw() {
+            const winnerDiv = document.getElementById('winner');
+            
+            if (options.length < 2) {
+                alert("Lütfen en az 2 seçenek ekleyin!");
+                return;
+            }
+
+            winnerDiv.innerText = "Seçiliyor...";
+            
+            // Küçük bir heyecan efekti için 500ms sonra göster
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * options.length);
+                winnerDiv.innerText = options[randomIndex];
+            }, 500);
+        }
+
+        // Enter tuşu ile ekleme yapabilme
+        document.getElementById('optionInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                addOption();
+            }
+        });
+    </script>
+</body>
+</html>
